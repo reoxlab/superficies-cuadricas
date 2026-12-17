@@ -23,7 +23,7 @@ def malla(i):
     elif i==1:
         datos=[una_hoja(u,.8*v)]
     elif i==2:
-        h=.36*(v+1)
+        h=.24*(v+1)
         datos=[(X*np.sinh(h),Y*np.sinh(h),s*c*np.cosh(h)) for s in (-1,1)]
     elif i==3:
         r=.69*(v+1)
@@ -54,9 +54,19 @@ def examen():
     D=np.diag([4,9,16])
     centro=np.linalg.solve(2*D,[16,-18,0])
     radios=np.sqrt((119+centro@D@centro)/D.diagonal())
+    # Se expresa cada corte cerrado como A x² + B y² = K.
+    alturas=[0,0,8,0,0,4]
+    cortes=[(4,9,119+centro@D@centro),
+            (1/9,1/4,1+alturas[1]**2/16),
+            (1/9,1/4,alturas[2]**2/16-1),
+            (1/4,1/9,alturas[3]+2),
+            (1/4,-1/9,alturas[4]),
+            (1/4,1/9,alturas[5]**2/16)]
+    areas=[float(np.sqrt(K/A)*np.sqrt(K/B)) if A*B>0 else None for A,B,K in cortes]
+    h=float(np.sqrt(1/(1/16)))
     return dict(centro=centro.tolist(),semiejes=radios.tolist(),
-                areas_sobre_pi=[float(radios[0]*radios[1]),6,18,12,None,6],
-                alturas=[0,0,8,0,0,4],vertices_z=[[-4,4],-2,0,0])
+                areas_sobre_pi=areas,
+                alturas=alturas,vertices_z=[[-h,h],-cortes[3][2],0,0])
 
 if __name__=='__main__':
     Path('resultados/cifras.json').write_text(json.dumps(dict(mallas=medir(),examen=examen()),indent=2)+'\n')
