@@ -31,9 +31,9 @@ Se asignan 20 puntos a cada problema. Se pide identificar la superficie, localiz
 
 Para cada elipse se calcula A = πpq, donde p y q son los semiejes del corte. Se verifica el resultado mediante integración numérica de x respecto de y sobre el contorno orientado en sentido antihorario. Se comprueban también los residuos por sustitución en las ecuaciones originales.
 
-## Reproducción en Magi
+## Reproducción
 
-Se requieren Python 3, NumPy, Pillow, Matplotlib, pytest, Fontconfig, Montserrat o DejaVu Sans y FFmpeg con libx264 y AAC. Se utilizó el archivo local `~/musica-reoxlab/reoxlab-tema-ambiente-45s-norm.wav`. Se selecciona mediante el residuo módulo tres del MD5 de `superficies-cuadricas`, en el orden epica, ambiente, pulso.
+Se requieren Python 3, NumPy, Pillow, Matplotlib, pytest, Fontconfig, Montserrat o DejaVu Sans y FFmpeg con libx264 y AAC. Se utilizó el archivo local `assets/`. Se selecciona mediante el residuo módulo tres del MD5 de `superficies-cuadricas`, en el orden epica, ambiente, pulso.
 
 ```bash
 export MPLCONFIGDIR=/tmp/mpl
@@ -45,4 +45,4 @@ ffprobe -v error -show_streams superficies-cuadricas-9x16-v100.mp4
 ffmpeg -i superficies-cuadricas-9x16-v100.mp4 -vn -af volumedetect -f null -
 ```
 
-Se generan el MP4 y la portada en la raíz. Los PNG de inspección se conservan en frames/ y quedan fuera de Git. Los textos de publicación quedan sujetos a revisión de Francisco.
+Se generan el MP4 y la portada en la raíz. Los PNG de inspección se conservan en frames/ y quedan fuera de Git.
